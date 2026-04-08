@@ -1,4 +1,4 @@
-/* eslint-disable func-style, no-restricted-syntax */
+ 
 
 'use strict';
 
@@ -137,25 +137,25 @@ function glslMangle() {
 
       const mangleableTokens = (() => {
         switch (true) {
-          case id.endsWith('depth_frag.glsl.js'):
-            return ['packDepthToRGBA'];
-          case id.endsWith('phong_frag.glsl.js'):
-            return [
-              'saturate',
-              'DirectionalLight',
-              'diffuseColor',
-              'normal',
-              'viewDir',
-              'shadowCoord',
-              'irradiance',
-              'halfDir',
-              'dotVH',
-              'fresnel',
-            ];
-          case id.endsWith('phong_vert.glsl.js'):
-            return ['mvPosition'];
-          default:
-            return [];
+        case id.endsWith('depth_frag.glsl.js'):
+          return ['packDepthToRGBA'];
+        case id.endsWith('phong_frag.glsl.js'):
+          return [
+            'saturate',
+            'DirectionalLight',
+            'diffuseColor',
+            'normal',
+            'viewDir',
+            'shadowCoord',
+            'irradiance',
+            'halfDir',
+            'dotVH',
+            'fresnel',
+          ];
+        case id.endsWith('phong_vert.glsl.js'):
+          return ['mvPosition'];
+        default:
+          return [];
         }
       })();
 
