@@ -41,3 +41,7 @@
 * [cite_start]**README.md :** Doit contenir le guide de déploiement et la présentation du projet[cite: 49].
 * [cite_start]**Conteneurisation :** Chaque composant dispose de son propre Dockerfile pour assurer la portabilité[cite: 47].
 * [cite_start]**Promotion :** Les jeux sont mis en ligne via GitHub Pages pour être accessibles aux utilisateurs[cite: 14, 48].
+
+
+
+
