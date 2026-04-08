@@ -333,7 +333,7 @@ class Vec {
   }
 
   mul(x, y) {  // 掛算
-    var y = y || x;
+    y = y || x;
     return new Vec(this.x * x, this.y * y);
   }
 
@@ -854,7 +854,7 @@ function render() {
 
 function updatePlayerDirection(e, isPressed) {
   if (gameStatus.isGameOver && ' ' === e.key) {
-    location.href = location.href;
+    location.reload();
   }
   if (!gameStatus.isGameStart && ' ' === e.key) {
     gameStatus.gameStart();
@@ -877,7 +877,7 @@ let swipeThreshold = 10;
 function touchStart(e) {
   if (gameStatus.isGameOver) {
     if (isFastTouch) {
-      location.href = location.href;
+      location.reload();
     } else {
       isFastTouch = true;
       setTimeout(() => isFastTouch = false, 500);

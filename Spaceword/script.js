@@ -360,7 +360,7 @@ function detectEdgeCollisions() {
     }
   }
 }
-
+let timer;
 function gameLoop(timeStamp) {
   if(isGameBegins) {
     document.getElementsByTagName('nav')[0].style.visibility = 'hidden';
@@ -380,7 +380,7 @@ function gameLoop(timeStamp) {
           createAnEnemy();
           word = words[0];
         }
-        html = '<h1>' + word + '</h1>';
+        let html = '<h1>' + word + '</h1>';
 
         timerInterval = setInterval(function printTime() {
           if (!isDead) {
