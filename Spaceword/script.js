@@ -455,3 +455,12 @@ function restartStateGame() {
     lastTime = 0
     invencibilityTime = 2000
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { 
+        getRandomInt, 
+        rectIntersect, 
+        circleIntersect, 
+        timeToString 
+    };
+}

@@ -1,0 +1,1 @@
+document.body.innerHTML = '<canvas></canvas>';
