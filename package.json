@@ -5,7 +5,7 @@
   "description": "[cite_start]L'objectif est d'automatiser les processus pour livrer des jeux rétro de manière plus sûre et rapide[cite: 3, 13]. Cette charte définit les règles de rigueur imposées pour garantir :",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint .",
+    "test": "vitest",
   "lint:fix": "eslint . --fix"
   },
   "repository": {
@@ -21,7 +21,10 @@
   "homepage": "https://github.com/EpitechWebAcademiePromo2027/W-DOP-200-MAR-2-1-jeux_videops-1#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.2",
     "eslint": "^10.2.0",
-    "eslint-config-google": "^0.14.0"
+    "eslint-config-google": "^0.14.0",
+    "jsdom": "^29.0.2",
+    "vitest": "^4.1.4"
   }
 }
