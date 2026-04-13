@@ -15,6 +15,7 @@ jobs:
   test-games:
     runs-on: self-hosted
     strategy:
+      fail-fast: false
       matrix:
         game-folder: [space-invaders, keep-white-space, Spaceword, Two-ships-passing-in-the-night] 
     steps:
