@@ -1,0 +1,4 @@
+**/gulpfile.mjs
+**/node_modules/**
+**/build/**
+**/dist/**
