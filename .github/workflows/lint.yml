@@ -15,10 +15,10 @@ jobs:
   lint:
     runs-on: self-hosted
     steps:
-      - name: Checkout Code 🛎️
+      - name: Checkout Code 
         uses: actions/checkout@v4 # Ajout du @v4
 
-      - name: Setup Node ⚙️
+      - name: Setup Node 
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,5 +27,5 @@ jobs:
       - name: Install Dependencies 🔧
         run: npm ci # Assure-toi d'avoir un package-lock.json ici
 
-      - name: Run Linter 🧹
+      - name: Run Linter 
         run: npm run lint
