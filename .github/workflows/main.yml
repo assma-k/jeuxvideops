@@ -13,7 +13,7 @@ on:
 
 jobs:
   test-games:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     strategy:
       matrix:
         game-folder: [space-invaders, keep-white-space, Spaceword, Two-ships-passing-in-the-night] 
