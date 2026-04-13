@@ -4,6 +4,8 @@
   "description": "https://razh.github.io/js13k-2021",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run"
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview"
