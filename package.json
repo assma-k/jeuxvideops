@@ -6,7 +6,8 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
-  "lint:fix": "eslint . --fix"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "repository": {
     "type": "git",
