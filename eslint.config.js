@@ -1,28 +1,37 @@
-import js from '@eslint/js';
-import globals from 'globals'; // On importe la bibliothèque de globaux standard
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
 
 export default [
-  js.configs.recommended,
+  // 1. On définit ce qu'on ignore en premier
   {
-    files: ['**/*.js', '**/*.mjs', '**/*.ts'],
+    ignores: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/gulpfile.mjs"
+    ]
+  },
+  // 2. Config de base pour JS
+  js.configs.recommended,
+  // 3. Config pour TypeScript (sans vérification de projet stricte pour éviter les crashs)
+  ...tseslint.configs.recommended,
+  {
+    files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: {
-        ...globals.browser, // Tous les globaux du navigateur (window, document...)
-        ...globals.node,    // TOUS les globaux Node.js (Buffer, console, process...)
-      }
+      parser: tseslint.parser,
+      sourceType: "module",
     },
     rules: {
-      'indent': 'off',
-      'quotes': 'off',
-      'semi': 'off',
-      'no-unused-vars': 'off',
-      'no-undef': 'off', // On désactive le blocage sur les variables non définies
-      'no-console': 'off'
+      "@typescript-eslint/no-explicit-any": "off", // Moins de sévérité pour le rendu
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": "off"
     }
   },
+  // 4. On désactive les erreurs bloquantes pour tout le monde
   {
-    ignores: ['**/node_modules/**', '**/build/**', '**/dist/**']
+    rules: {
+      "no-undef": "off",
+      "no-console": "off"
+    }
   }
 ];
