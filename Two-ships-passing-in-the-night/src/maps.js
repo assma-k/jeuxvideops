@@ -341,7 +341,7 @@ export var map0 = (gl, scene, camera) => {
       return target;
     });
 
-  var fireShipBullet = () => {
+  var _fireShipBullet = () => {
     var bulletGeometry = boxGeom_create(16, 16, 48);
     var bulletMaterial = material_create();
     vec3_set(bulletMaterial.emissive, 2, 0.5, 0.5);
@@ -377,10 +377,10 @@ export var map0 = (gl, scene, camera) => {
 
   var createPhantomEnemy = () => {
     var PHANTOM_STATE_NONE = 0;
-    var PHANTOM_STATE_IDLE = 1;
+    var _PHANTOM_STATE_IDLE = 1;
     var PHANTOM_STATE_ALERT = 2;
-    var PHANTOM_STATE_SHOOT = 3;
-    var PHANTOM_STATE_MELEE = 4;
+    var _PHANTOM_STATE_SHOOT = 3;
+    var _PHANTOM_STATE_MELEE = 4;
 
     var PHANTOM_Y = 52;
 
