@@ -1,0 +1,25 @@
+name: Lint Code Base
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout Code
+        uses: actions/checkout
+      - name: npm node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: npm eslint
+        run: npm ci
+      - name: linter
+        run: npm run lint
