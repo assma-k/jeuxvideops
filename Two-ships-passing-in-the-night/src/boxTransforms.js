@@ -128,7 +128,7 @@ export var extrude = (() => {
         extrudedGeom.vertices[
           indicesB === px || indicesB === nx
             ? // Transform px [0, 1, 2, 3] to nx [5, 4, 7, 6] and nx to px.
-              indexB ^ 1
+            indexB ^ 1
             : indexB
         ],
         geom.vertices[indexA],

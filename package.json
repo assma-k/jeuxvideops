@@ -5,7 +5,8 @@
   "description": "[cite_start]L'objectif est d'automatiser les processus pour livrer des jeux rétro de manière plus sûre et rapide[cite: 3, 13]. Cette charte définit les règles de rigueur imposées pour garantir :",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "eslint .",
+  "lint:fix": "eslint . --fix"
   },
   "repository": {
     "type": "git",
