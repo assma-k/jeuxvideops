@@ -29,7 +29,7 @@ const KEY_STATUS = {
   RIGHT : false,
   LEFT : false,
   DOWN : false,
-}
+};
 
 // https://www.colordic.org/v
 const ENEMY_COLORS = [
@@ -79,10 +79,10 @@ function drawText(ctx, text, x, y, size, em, v, h, border=false) {
   ctx.textAlign = h;
   if (border) {
     lines.forEach((line, i) =>
-        ctx.strokeText(line, rounder(x), rounder(sy + size * em * i)));
+      ctx.strokeText(line, rounder(x), rounder(sy + size * em * i)));
   }
   lines.forEach((line, i) =>
-      ctx.fillText(line, rounder(x), rounder(sy + size * em * i)));
+    ctx.fillText(line, rounder(x), rounder(sy + size * em * i)));
 }
 
 class Position {
@@ -200,10 +200,10 @@ class Player {
       return;
     }
     this.ctx.beginPath();
-    this.ctx.fillStyle = "white";
+    this.ctx.fillStyle = 'white';
     this.ctx.strokeStyle = 'black';
     this.ctx.lineWidth = 2;
-    this.ctx.shadowColor = "black";
+    this.ctx.shadowColor = 'black';
     this.ctx.shadowOffsetX = 5;
     this.ctx.shadowOffsetY = 5;
     this.ctx.shadowBlur = 10;
@@ -215,19 +215,19 @@ class Player {
     this.ctx.fill();
 
     this.ctx.beginPath();
-    this.ctx.fillStyle = "white";
+    this.ctx.fillStyle = 'white';
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
     this.ctx.shadowColor = 'rgba(255, 255, 255, 0)';
     this.ctx.shadowOffsetX = 0;
     this.ctx.shadowOffsetY = 0;
     this.ctx.shadowBlur = 0;
     this.ctx.arc(
-        this.p.x,
-        this.p.y,
-        this.radius,
-        0,
-        2 * Math.PI,
-        true);
+      this.p.x,
+      this.p.y,
+      this.radius,
+      0,
+      2 * Math.PI,
+      true);
     this.ctx.stroke();
   }
 }
@@ -263,8 +263,8 @@ class Bullets {
     let cur = now();
     let dt = (cur - this.lastMovedAt) / 1000.0;
     this.bullets = this.bullets
-        .map(bullet => bullet.updatePosition(dt))
-        .filter(bullet => !bullet.isOverBox(GAME_MAP.MAP_WIDTH, GAME_MAP.MAP_HEIGHT));
+      .map(bullet => bullet.updatePosition(dt))
+      .filter(bullet => !bullet.isOverBox(GAME_MAP.MAP_WIDTH, GAME_MAP.MAP_HEIGHT));
     this.lastMovedAt = cur;
   }
 
@@ -301,17 +301,17 @@ class Bullet {
     this.ctx.beginPath();
     this.ctx.fillStyle = 'white';
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
-    this.ctx.shadowColor = "black";
+    this.ctx.shadowColor = 'black';
     this.ctx.shadowOffsetX = 5;
     this.ctx.shadowOffsetY = 5;
     this.ctx.shadowBlur = 10;
     this.ctx.arc(
-        this.p.x,
-        this.p.y,
-        this.radius,
-        0,
-        2 * Math.PI,
-        true);
+      this.p.x,
+      this.p.y,
+      this.radius,
+      0,
+      2 * Math.PI,
+      true);
     this.ctx.stroke();
     this.ctx.fill();
 
@@ -381,12 +381,12 @@ class Enemies {
     let vy = GAME_MAP.BLOCK_SIZE * this.enemySpeed * Math.sin(radian);
     let color = ENEMY_COLORS[Math.floor(ENEMY_COLORS.length * Math.random())];
     let e = new Enemy(
-        this.ctx,
-        x,
-        y,
-        radius,
-        new Vec(vx, vy),
-        color);
+      this.ctx,
+      x,
+      y,
+      radius,
+      new Vec(vx, vy),
+      color);
     this.enemies.push(e);
   }
 
@@ -394,21 +394,21 @@ class Enemies {
     let cur = now();
     let dt = (cur - this.lastMovedAt) / 1000.0;
     let blasted = this.enemies
-        .map(enemy => enemy.moveInBox(dt))
-        .filter(enemy => enemy.isBlast())
-        .map(enemy => {
-          map.blastEnemy(enemy);
-          return enemy;
-        });
+      .map(enemy => enemy.moveInBox(dt))
+      .filter(enemy => enemy.isBlast())
+      .map(enemy => {
+        map.blastEnemy(enemy);
+        return enemy;
+      });
     let subjugated = this.enemies.filter(enemy => enemy.isSubjugate());
     this.enemies = this.enemies
-        .filter(enemy => !blasted.includes(enemy))
-        .filter(enemy => !subjugated.includes(enemy));
+      .filter(enemy => !blasted.includes(enemy))
+      .filter(enemy => !subjugated.includes(enemy));
     const self = this;
     this.enemies.forEach(e1 =>
-        self.enemies
-            .filter(e2 => e1 !== e2 && e1.isCollision(e2))
-            .forEach(e2 => e1.resolveCollision(e2))
+      self.enemies
+        .filter(e2 => e1 !== e2 && e1.isCollision(e2))
+        .forEach(e2 => e1.resolveCollision(e2))
     );
     this.lastMovedAt = cur;
   }
@@ -464,7 +464,7 @@ class Enemy {
   }
 
   isBlast() {
-    return this.remainingTime <= 0
+    return this.remainingTime <= 0;
   }
 
   isSubjugate() {
@@ -513,17 +513,17 @@ class Enemy {
     this.ctx.fillStyle = this.color;
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
     this.ctx.lineWidth = 1;
-    this.ctx.shadowColor = "black";
+    this.ctx.shadowColor = 'black';
     this.ctx.shadowOffsetX = 5;
     this.ctx.shadowOffsetY = 5;
     this.ctx.shadowBlur = 10;
     this.ctx.arc(
-        this.p.x,
-        this.p.y,
-        this.radius,
-        0,
-        2 * Math.PI,
-        true);
+      this.p.x,
+      this.p.y,
+      this.radius,
+      0,
+      2 * Math.PI,
+      true);
     this.ctx.stroke();
     this.ctx.fill();
 
@@ -534,14 +534,14 @@ class Enemy {
     this.ctx.shadowOffsetY = 0;
     this.ctx.shadowBlur = 0;
     drawText(
-        this.ctx,
-        String(Math.ceil(this.remainingTime)),
-        this.p.x,
-        this.p.y,
-        Math.floor(GAME_MAP.BLOCK_SIZE / 1.5),
-        1,
-        'middle',
-        'center');
+      this.ctx,
+      String(Math.ceil(this.remainingTime)),
+      this.p.x,
+      this.p.y,
+      Math.floor(GAME_MAP.BLOCK_SIZE / 1.5),
+      1,
+      'middle',
+      'center');
   }
 }
 
@@ -575,12 +575,12 @@ class GameMap {
     this.ctx.beginPath();
     this.ctx.fillStyle = enemy.color;
     this.ctx.arc(
-        enemy.p.x,
-        enemy.p.y,
-        enemy.radius * 1.5,
-        0,
-        2 * Math.PI,
-        true);
+      enemy.p.x,
+      enemy.p.y,
+      enemy.radius * 1.5,
+      0,
+      2 * Math.PI,
+      true);
     this.ctx.fill();
 
     this.updateMapImage();
@@ -672,31 +672,31 @@ class GameStatus {
     this.ctx.lineWidth = 10;
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
     drawText(
-        this.ctx,
-        'Keep white space!!',
-        GAME_MAP.MAP_WIDTH / 2,
-        GAME_MAP.MAP_HEIGHT / 2 - GAME_MAP.BLOCK_SIZE,
-        Math.floor(GAME_MAP.BLOCK_SIZE * 1.5),
-        1,
-        'bottom',
-        'center',
-        true);
+      this.ctx,
+      'Keep white space!!',
+      GAME_MAP.MAP_WIDTH / 2,
+      GAME_MAP.MAP_HEIGHT / 2 - GAME_MAP.BLOCK_SIZE,
+      Math.floor(GAME_MAP.BLOCK_SIZE * 1.5),
+      1,
+      'bottom',
+      'center',
+      true);
 
     this.ctx.fillStyle = 'snow';
     this.ctx.lineWidth = 5;
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
     drawText(
-        this.ctx,
-        touchMode
-            ? 'Touch to start\nControl : Swipe'
-            : 'Press [SPACE] to start\nControl : Arrow keys',
-        GAME_MAP.MAP_WIDTH / 2,
-        GAME_MAP.MAP_HEIGHT / 2 + GAME_MAP.BLOCK_SIZE,
-        Math.floor(GAME_MAP.BLOCK_SIZE),
-        1,
-        'top',
-        'center',
-        true);
+      this.ctx,
+      touchMode
+        ? 'Touch to start\nControl : Swipe'
+        : 'Press [SPACE] to start\nControl : Arrow keys',
+      GAME_MAP.MAP_WIDTH / 2,
+      GAME_MAP.MAP_HEIGHT / 2 + GAME_MAP.BLOCK_SIZE,
+      Math.floor(GAME_MAP.BLOCK_SIZE),
+      1,
+      'top',
+      'center',
+      true);
   }
 
   drawCurrentStatus() {
@@ -707,32 +707,32 @@ class GameStatus {
     this.ctx.lineWidth = 3;
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
     drawText(
-        this.ctx,
-        `Time : ${this.clearTime}\n`
+      this.ctx,
+      `Time : ${this.clearTime}\n`
         + `White : ${this.whiteRatio} %\n`
         + `Score : ${this.score}`,
-        0,
-        0,
-        Math.floor(GAME_MAP.BLOCK_SIZE / 2),
-        1,
-        'top',
-        'left',
-        true);
+      0,
+      0,
+      Math.floor(GAME_MAP.BLOCK_SIZE / 2),
+      1,
+      'top',
+      'left',
+      true);
 
     if (this.levelUppedAt && (now() - this.levelUppedAt) < 5000) {
       this.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
       this.ctx.lineWidth = 3;
       this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
       drawText(
-          this.ctx,
-          'LEVEL UP!!',
-          GAME_MAP.MAP_WIDTH,
-          0,
-          Math.floor(GAME_MAP.BLOCK_SIZE),
-          1,
-          'top',
-          'right',
-          true);
+        this.ctx,
+        'LEVEL UP!!',
+        GAME_MAP.MAP_WIDTH,
+        0,
+        Math.floor(GAME_MAP.BLOCK_SIZE),
+        1,
+        'top',
+        'right',
+        true);
     }
   }
 
@@ -742,32 +742,32 @@ class GameStatus {
     this.ctx.lineWidth = 10;
     this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
     drawText(
-        this.ctx,
-        'GAME OVER!!',
-        GAME_MAP.MAP_WIDTH / 2,
-        GAME_MAP.MAP_HEIGHT / 2,
-        Math.floor(GAME_MAP.BLOCK_SIZE * 2),
-        1,
-        'bottom',
-        'center',
-        true);
+      this.ctx,
+      'GAME OVER!!',
+      GAME_MAP.MAP_WIDTH / 2,
+      GAME_MAP.MAP_HEIGHT / 2,
+      Math.floor(GAME_MAP.BLOCK_SIZE * 2),
+      1,
+      'bottom',
+      'center',
+      true);
 
     this.ctx.fillStyle = 'white';
     this.ctx.lineWidth = 5;
     this.ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
     drawText(
-        this.ctx,
-        `Time : ${this.clearTime}\n`
+      this.ctx,
+      `Time : ${this.clearTime}\n`
             + `White : ${this.whiteRatio} %\n`
             + `Score : ${this.score}\n`
             + (touchMode ? 'Restart : Double tap' : 'Restart : [SPACE]'),
-        GAME_MAP.MAP_WIDTH / 2,
-        GAME_MAP.MAP_HEIGHT / 2,
-        Math.floor(GAME_MAP.BLOCK_SIZE),
-        1,
-        'top',
-        'center',
-        true);
+      GAME_MAP.MAP_WIDTH / 2,
+      GAME_MAP.MAP_HEIGHT / 2,
+      Math.floor(GAME_MAP.BLOCK_SIZE),
+      1,
+      'top',
+      'center',
+      true);
   }
 
   draw() {
@@ -860,10 +860,10 @@ function updatePlayerDirection(e, isPressed) {
     gameStatus.gameStart();
   }
   switch (e.keyCode) {
-    case 37: KEY_STATUS.LEFT = isPressed; break;
-    case 38: KEY_STATUS.UP = isPressed; break;
-    case 39: KEY_STATUS.RIGHT = isPressed; break;
-    case 40: KEY_STATUS.DOWN = isPressed; break;
+  case 37: KEY_STATUS.LEFT = isPressed; break;
+  case 38: KEY_STATUS.UP = isPressed; break;
+  case 39: KEY_STATUS.RIGHT = isPressed; break;
+  case 40: KEY_STATUS.DOWN = isPressed; break;
   }
   let h = (KEY_STATUS.RIGHT ? 1 : 0) + (KEY_STATUS.LEFT ? -1 : 0);
   let v = (KEY_STATUS.UP ? 1 : 0) + (KEY_STATUS.DOWN ? -1 : 0);

@@ -1,0 +1,64 @@
+name: Arcade Hub CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # declenchement manuelle 
+
+jobs:
+  test-games:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        game-folder: [space-invaders, keep-white-space, Spaceword, Two-ships-passing-in-the-night] 
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Setup Node ⚙️
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install 🔧
+        run: |
+          cd ${{ matrix.game-folder }}
+          yarn install --frozen-lockfile
+
+      - name: Security Audit 🛡️ (✓ validé)
+        run: |
+          cd ${{ matrix.game-folder }}
+          npm audit --audit-level=high
+
+      - name: Run Linter (Google Style) 🧹 (✓ validé)
+        run: |
+          cd ${{ matrix.game-folder }}
+          yarn lint
+
+      - name: Run Tests 🧪 (✓ validé)
+        # lancement test jeux
+        run: |
+          cd ${{ matrix.game-folder }}
+          yarn test
+
+  build-and-deploy:
+    needs: test-games
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Build 🏗️
+        run: yarn build
+        env:
+          # secret pas fait peut etre plus tard
+          API_KEY: ${{ secrets.MY_GAME_API_KEY }}
+
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: dist
