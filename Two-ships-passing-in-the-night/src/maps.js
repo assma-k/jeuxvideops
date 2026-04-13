@@ -320,7 +320,7 @@ export var map0 = (gl, scene, camera) => {
     );
   };
 
-  /*var createScannerMesh = () => {
+  var createScannerMesh = () => {
     var material = material_create();
     vec3_setScalar(material.color, 0.5);
     vec3_setScalar(material.specular, 1);
@@ -328,7 +328,7 @@ export var map0 = (gl, scene, camera) => {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     return mesh;
-  };*/
+  };
 
   var debugPoints = (...points) =>
     points.map(([point, color]) => {
@@ -707,7 +707,7 @@ export var map0 = (gl, scene, camera) => {
 
   var bodies;
   var staticBodies;
-  //var staticMeshes;
+  var staticMeshes;
 
   var phantomSpawnInterval = interval_create(7);
   var scannerSpawnInterval = interval_create(3);

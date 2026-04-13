@@ -33,7 +33,14 @@ jobs:
           sudo apt-get install -y build-essential
       - name: Install Yarn (si besoin) 
         run: npm install -g yarn # On s'assure que yarn est présent
-
+      
+      - name: Install Dependencies 🔧
+        run: |
+          npm install 
+          cd ${{ matrix.game-folder }}
+          npm install 
+        # Installe à la racine (pour ESLint) et en bas pour le jeu
+          
       - name: Install 
         run: |
           cd ${{ matrix.game-folder }}

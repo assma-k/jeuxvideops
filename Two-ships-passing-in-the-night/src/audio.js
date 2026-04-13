@@ -93,7 +93,7 @@ var mul = (a, b) => f => {
 };*/
 
 //var slide = (fn, slide) => f => (t, i, a) =>
-  //fn(f + (i / a.length) * slide)(t, i, a);
+//fn(f + (i / a.length) * slide)(t, i, a);
 
 var pitchJump = (fn, pitchJump, pitchJumpTime) => f => (t, i, a) =>
   fn(f + (t > pitchJumpTime ? pitchJump : 0))(t, i, a);
