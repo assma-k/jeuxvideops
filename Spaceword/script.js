@@ -59,7 +59,7 @@ class GameObject {
   }
 }
 
-class MainCharacter extends GameObject {
+export class MainCharacter extends GameObject {
   constructor(context, x, y, vx, vy) {
     super(context, x, y, vx, vy);
     this.lives = 3;
