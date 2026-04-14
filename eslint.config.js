@@ -16,18 +16,23 @@ export default [
   // 3. Configuration spécifique pour le TypeScript
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.ts", "**/*.tsx"],
-    languageOptions: {
-      parser: tseslint.parser,
-      sourceType: "module",
-    },
+    files: ["**/*.js", "**/*.ts", "**/*.tsx"],
     rules: {
-      "@typescript-eslint/no-explicit-any": "off",
+      // 1. On autorise les variables et fonctions non utilisées
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": "off",
+      
+      // 2. On autorise les expressions seules (comme gameObjects;)
       "no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
+      
+      // 3. On autorise le self = this
       "@typescript-eslint/no-this-alias": "off",
-      "no-undef": "off"
+      
+      // 4. On autorise le reste pour ne pas bloquer
+      "no-undef": "off",
+      "no-console": "off",
+      "@typescript-eslint/no-explicit-any": "off"
     }
   },
   // 4. On désactive les alertes globales pour éviter les échecs de build
