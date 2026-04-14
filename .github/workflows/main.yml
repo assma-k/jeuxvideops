@@ -13,7 +13,7 @@ on:
 
 jobs:
   test-games:
-    runs-on: ubuntu-latest  # <-- CHANGE ICI (plus fiable que self-hosted)
+    runs-on: self-hosted  # Utilise ton PC (gratuit et illimité)
     strategy:
       fail-fast: false
       matrix:
@@ -21,12 +21,6 @@ jobs:
     steps:
       - name: Checkout 
         uses: actions/checkout@v4
-
-      - name: Setup Node 
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20' # Version stable recommandée
-          cache: 'npm'
 
       - name: Install Dependencies 🔧
         run: |
@@ -41,19 +35,10 @@ jobs:
 
   build-and-deploy:
     needs: test-games
-    runs-on: ubuntu-latest # <-- CHANGE ICI AUSSI
+    runs-on: self-hosted # Utilise aussi ton PC pour le build
     steps:
       - name: Checkout 
         uses: actions/checkout@v4
-
-      # IL MANQUAIT CETTE ÉTAPE ICI ! C'est pour ça que "npm run build" échouait.
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Root Deps
-        run: npm install
 
       - name: Build 
         run: npm run build
