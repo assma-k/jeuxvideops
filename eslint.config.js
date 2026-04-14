@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default [
-  // 1. On ignore les dossiers de build, le gulpfile ET les fichiers de test pour le lint
+  // 1. On ignore les dossiers de build et SURTOUT les fichiers de test pour le lint
   {
     ignores: [
       "**/node_modules/**",
@@ -18,7 +18,7 @@ export default [
   {
     files: ["**/*.js", "**/*.ts", "**/*.tsx"],
     rules: {
-      // --- DESACTIVATION DU STYLE (Les erreurs "Insert ·", "Delete ⏎") ---
+      // --- DÉSACTIVATION DU STYLE (Les erreurs "Insert ·", "Delete ⏎") ---
       "indent": "off",
       "semi": "off",
       "quotes": "off",
@@ -26,8 +26,10 @@ export default [
       "no-trailing-spaces": "off",
       "comma-dangle": "off",
       "sort-imports": "off",
+      "object-curly-spacing": "off",
+      "key-spacing": "off",
       
-      // --- DESACTIVATION DE LA LOGIQUE NON CRITIQUE ---
+      // --- DÉSACTIVATION DES RÈGLES DE LOGIQUE NON CRITIQUES ---
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": "off",
       "no-unused-expressions": "off",
