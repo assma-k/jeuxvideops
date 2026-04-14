@@ -58,7 +58,7 @@ jobs:
       - name: Run Linter 
         run: |
           cd ${{ matrix.game-folder }}
-          yarn lint
+          npm run lint
 
   build-and-deploy:
     needs: test-games
@@ -68,7 +68,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build 
-        run: yarn build
+        run: npm run build
         env:
           # secret pas fait peut etre plus tard
           API_KEY: ${{ secrets.MY_GAME_API_KEY }}
