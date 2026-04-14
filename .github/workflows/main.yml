@@ -13,14 +13,19 @@ on:
 
 jobs:
   test-games:
-    runs-on: self-hosted  # Utilise ton PC (gratuit et illimité)
+    runs-on: self-hosted  # <--- On reste sur ton PC pour éviter les frais
     strategy:
       fail-fast: false
       matrix:
         game-folder: [space-invaders, keep-white-space, Spaceword, Two-ships-passing-in-the-night] 
     steps:
       - name: Checkout 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 # Copie ton code sur ton PC
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Vérifie que npm est bien dispo avant la suite
 
       - name: Install Dependencies 🔧
         run: |
