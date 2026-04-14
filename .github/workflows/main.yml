@@ -43,25 +43,4 @@ jobs:
           cd ${{ matrix.game-folder }}
           npm run lint
 
-  build-and-deploy:
-    needs: test-games
-    runs-on: self-hosted # Utilise aussi ton PC pour le build
-    steps:
-      - name: Checkout 
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Build 
-        run: npm run build
-        env:
-          API_KEY: ${{ secrets.MY_GAME_API_KEY }}
-
-      - name: Deploy 
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          branch: gh-pages
-          folder: dist
+  
