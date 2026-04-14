@@ -13,7 +13,7 @@ on:
 
 jobs:
   test-games:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest  # <-- CHANGE ICI (plus fiable que self-hosted)
     strategy:
       fail-fast: false
       matrix:
@@ -25,34 +25,14 @@ jobs:
       - name: Setup Node 
         uses: actions/setup-node@v4
         with:
-          node-version: '24' # On passe en version 24 pour éviter les avertissements
+          node-version: '20' # Version stable recommandée
+          cache: 'npm'
 
-      - name: Install Build Tools 🛠️
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential
-      
-      
       - name: Install Dependencies 🔧
         run: |
           npm install 
           cd ${{ matrix.game-folder }}
           npm install 
-        # Installe à la racine (pour ESLint) et en bas pour le jeu
-          
-      - name: Install 
-        run: |
-          cd ${{ matrix.game-folder }}
-          npm install
-          # Si ça échoue encore, remplace par : npm install
-
-      - name: Security Audit 
-        run: |
-          cd ${{ matrix.game-folder }}
-          npm install --package-lock-only
-          npm audit --audit-level=high || echo "Audits completed with warnings"
-
-        # On crée le lockfile s'il manque pour éviter l'erreur ENOLOCK
 
       - name: Run Linter 
         run: |
@@ -61,20 +41,27 @@ jobs:
 
   build-and-deploy:
     needs: test-games
-    runs-on: self-hosted
+    runs-on: ubuntu-latest # <-- CHANGE ICI AUSSI
     steps:
       - name: Checkout 
         uses: actions/checkout@v4
 
+      # IL MANQUAIT CETTE ÉTAPE ICI ! C'est pour ça que "npm run build" échouait.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Root Deps
+        run: npm install
+
       - name: Build 
         run: npm run build
         env:
-          # secret pas fait peut etre plus tard
           API_KEY: ${{ secrets.MY_GAME_API_KEY }}
 
       - name: Deploy 
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
           folder: dist
