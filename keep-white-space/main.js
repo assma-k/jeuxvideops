@@ -9,7 +9,7 @@ const PLAYER_MOVE_SPEED = 4.0;
 const BULLET_MOVE_SPEED = 8.0;
 const BULLET_SHOT_INTERVAL = 200;  // ms
 
-const GAME_MAP = {
+export const GAME_MAP = {
   MAP_HEIGHT : 0,
   MAP_WIDTH : 0,
   BLOCK_SIZE : 0,
@@ -32,7 +32,7 @@ const KEY_STATUS = {
 };
 
 // https://www.colordic.org/v
-const ENEMY_COLORS = [
+export const ENEMY_COLORS = [
   '#ff0000',
   '#ff007f',
   '#ff00ff',
