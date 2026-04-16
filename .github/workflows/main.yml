@@ -44,7 +44,7 @@ jobs:
       
       - name: Secret Scan 🔍
         run: |
-          docker run -v $(pwd):/path zricethezav/gitleaks:latest detect --source="/path" -v}
+          docker run -v $(pwd):/path zricethezav/gitleaks:latest detect --source="/path" -v
 
       - name: Run Linter 
         run: |
