@@ -54,6 +54,9 @@ jobs:
       - name: Run Tests 
         run: npm run test
 
+      - name: Run fonctional test
+        run: npx vitest run index.test.js
+
       - name: Docker Build Check 
         run: |
           docker build -t arcade-hub-test .

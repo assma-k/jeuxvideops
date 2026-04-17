@@ -22,6 +22,7 @@
   "homepage": "https://github.com/EpitechWebAcademiePromo2027/W-DOP-200-MAR-2-1-jeux_videops-1#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.59.1",
     "@types/node": "^25.5.2",
     "@typescript-eslint/eslint-plugin": "^8.58.1",
     "@typescript-eslint/parser": "^8.58.1",
