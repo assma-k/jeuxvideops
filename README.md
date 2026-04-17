@@ -32,7 +32,7 @@ Avant de pousser votre code, vérifiez la conformité :
 ### Tests
 
 ```bash
-npm test
+npm run test
 ```
 
 (Logique métier avec Vitest)
