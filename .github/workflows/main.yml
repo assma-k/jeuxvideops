@@ -51,4 +51,8 @@ jobs:
           cd ${{ matrix.game-folder }}
           npm run lint
 
+      - name: Docker Build Check 🐳
+        run: |
+          docker build -t arcade-hub-test .
+
   
