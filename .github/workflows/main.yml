@@ -27,22 +27,22 @@ jobs:
         with:
           node-version: '20' # Vérifie que npm est bien dispo avant la suite
 
-      - name: Install Build Tools 🛠️
+      - name: Install Build Tools 
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential
 
-      - name: Install Dependencies 🔧
+      - name: Install Dependencies 
         run: |
           npm install 
           cd ${{ matrix.game-folder }}
           npm install 
 
-      - name: Security Audit 🛡️
+      - name: Security Audit 
         run: npm audit --audit-level=high
 
       
-      - name: Secret Scan 🔍
+      - name: Secret Scan 
         run: |
           docker run -v $(pwd):/path zricethezav/gitleaks:latest detect --source="/path" -v
 
@@ -51,7 +51,10 @@ jobs:
           cd ${{ matrix.game-folder }}
           npm run lint
 
-      - name: Docker Build Check 🐳
+      - name: Run Tests 
+        run: npm run test
+
+      - name: Docker Build Check 
         run: |
           docker build -t arcade-hub-test .
 
