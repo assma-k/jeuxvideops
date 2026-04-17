@@ -1,43 +1,61 @@
-# Charte Projet - DevOps Jeux Vidéo
+# Arcade Hub - DevOps
 
-## 1. Vision et Objectifs
+Ce projet automatise la livraison de jeux rétro (Space Invaders, etc.) pour garantir qualité, sécurité et rapidité.
 
-L'objectif est d'automatiser les processus pour livrer des jeux rétro de manière plus sûre et rapide[cite: 3, 13]. Cette charte définit les règles de rigueur imposées pour garantir :
+---
 
-* La qualité et la sécurité du code produit[cite: 12].
-* La réduction des erreurs grâce à la détection précoce des bugs [Shift Left](cite: 23, 31).
-* Une livraison prévisible et reproductible via Docker[cite: 27, 47].
+## Charte & Engagements
 
-## 2. Organisation du Travail
+- **Qualité** : Validation systématique via Linter (Google Style) et tests unitaires  
+- **Sécurité** : Approche DevSecOps avec scan de secrets et audit des dépendances  
+- **Workflow** : Travail par Issues et Pull Requests uniquement (pas de push sur `main`)  
+- **Docker** : Environnement reproductible et isolé pour chaque composant  
 
-Même en développement solo, les outils de suivi sont obligatoires pour structurer le projet[cite: 38]:
+---
 
-* **Issues :** Chaque tâche, bug ou fonctionnalité doit faire l'objet d'une issue pour découper le travail[cite: 51].
-* **Tableau de bord :** L'avancement est suivi via un GitHub Project pour générer le rapport de sprint.
+## Lancement (Docker)
 
-## 3. Flux de Travail (Git Workflow)
+Pour construire et démarrer le hub de jeux :
 
-* **Branches :** Le développement se fait sur des branches dédiées. Aucun "push" direct sur la branche `main`.
-* **Pull Requests (PR) :** Le code est intégré uniquement via PR[cite: 51].
-* **Lien Issue-PR :** Chaque PR doit mentionner l'issue qu'elle résout (ex: `Fixes #1`) et contenir une description claire des changements[cite: 52].
+```bash
+docker compose up --build
+```
 
-## 4. Automatisation CI/CD (GitHub Actions)
+ Accès local : <http://localhost:8080>
 
-Le pipeline de CI (Intégration Continue) se déclenche sur chaque push et PR[cite: 42]. Il automatise :
+---
 
-* **Qualité :** Validation du code via un Linter configuré selon le Google JavaScript Style Guide[cite: 44].
-* **Tests :** Exécution de 5 tests unitaires et 3 tests fonctionnels minimum[cite: 43].
-* **Sécurité :** Audit automatique des dépendances (`npm audit`) à chaque modification[cite: 45].
+## Validation Locale
 
-## 5. Démarche DevSecOps
+Avant de pousser votre code, vérifiez la conformité :
 
-La sécurité est intégrée dès le début du cycle de développement[cite: 30]:
+### Tests
 
-* **Gestion des Secrets :** Utilisation obligatoire des GitHub Secrets pour toutes les données sensibles [clés, mots de passe](cite: 46).
-* **Audit :** Surveillance constante des vulnérabilités dans les dépendances[cite: 32].
+```bash
+npm test
+```
 
-## 6. Documentation et Livraison
+(Logique métier avec Vitest)
 
-* **README.md :** Doit contenir le guide de déploiement et la présentation du projet[cite: 49].
-* **Conteneurisation :** Chaque composant dispose de son propre Dockerfile pour assurer la portabilité[cite: 47].
-* **Promotion :** Les jeux sont mis en ligne via GitHub Pages pour être accessibles aux utilisateurs[cite: 14, 48].
+### Qualité
+
+```bash
+npm run lint
+```
+
+(Respect des standards JavaScript)
+
+### Sécurité
+
+- Scan Gitleaks pour détecter les secrets oubliés  
+
+---
+
+## Pipeline CI/CD (GitHub Actions)
+
+À chaque modification, le serveur valide automatiquement :
+
+- **Sécurité** : Scan Gitleaks & audit npm  
+- **Qualité** : Vérification du style (lint)  
+- **Tests** : Exécution de la suite de tests  
+- **Build** : Vérification de la création de l'image Docker  

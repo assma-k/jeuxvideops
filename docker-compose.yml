@@ -1,0 +1,10 @@
+services:
+  # nom du service 
+  arcade-hub:
+    # construit l'image a partir du dockerfile
+    build: .
+    #port du pc vers port de docker
+    ports:
+      - "8080:80"
+    # si probleme redemarrage auto
+    restart: always
