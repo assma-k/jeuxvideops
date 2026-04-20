@@ -61,4 +61,40 @@ jobs:
         run: |
           docker build -t arcade-hub-test .
 
+    # Déploiement sur GitHub Pages — se lance uniquement si les tests passent et qu'on est sur main
+  deploy-pages:
+    runs-on: self-hosted
+    needs: test-games
+    if: github.ref == 'refs/heads/main'
+
+    # Permissions pour écrire sur GitHub Pages via le token GitHub automatique
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      # Envoie tout le repo (depuis la racine où est index.html) vers Pages
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      # Déploie et affiche l'URL du site dans les logs + gestion secret 
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+           token: ${{ secrets.GITHUB_TOKEN }}
+
   
