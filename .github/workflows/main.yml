@@ -38,6 +38,12 @@ jobs:
           cd ${{ matrix.game-folder }}
           npm install 
 
+      - name: Build Space Invaders (seulement)
+        if: matrix.game-folder == 'space-invaders'
+        run: |
+          cd space-invaders
+          npm run build
+
       - name: Security Audit 
         run: npm audit --audit-level=high
 
@@ -61,16 +67,23 @@ jobs:
         run: |
           docker build -t arcade-hub-test .
 
+      - name: Upload Build Artifact
+        if: matrix.game-folder == 'space-invaders'
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-space-invaders
+          path: space-invaders/build
+
     # Déploiement sur GitHub Pages — se lance uniquement si les tests passent et qu'on est sur main
   deploy-pages:
     runs-on: self-hosted
     needs: test-games
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' # On ne déploie que depuis la branche principale
 
-    # Permissions pour écrire sur GitHub Pages via le token GitHub automatique
+    # Permissions pour publications pour token git
     permissions:
-      contents: read
-      pages: write
+      contents: read   
+      pages: write    
       id-token: write
 
     environment:
@@ -81,20 +94,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Récupération des fichiers compilés (Build) de Space Invaders
+      - name: Download Space Invaders Build
+        uses: actions/download-artifact@v4
+        with:
+          name: compiled-space-invaders
+          path: ./space-invaders/build
+
+      # Configuration interne de Git
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
-      # Envoie tout le repo (depuis la racine où est index.html) vers Pages
+      # Création du pack (artifact)
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '.' 
 
-      # Déploie et affiche l'URL du site dans les logs + gestion secret 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
         with:
            token: ${{ secrets.GITHUB_TOKEN }}
-
-  
