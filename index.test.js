@@ -28,7 +28,7 @@ describe('Tests Fonctionnels - Arcade Hub', () => {
   });
 
   test('doit avoir un lien qui redirige vers Space Invaders', () => {
-    const link = document.querySelector('a[href*="Space-invaders"]');
+    const link = document.querySelector('a[href*="space-invaders"]');
     expect(link).not.toBeNull();
   });
 });
