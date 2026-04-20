@@ -16,7 +16,7 @@ jobs:
     runs-on: self-hosted  # <--- On reste sur ton PC pour éviter les frais
     strategy:
       fail-fast: false
-      matrix:
+      matrix: #plusieur jobs en meme temps a partir d'un via folder
         game-folder: [space-invaders, keep-white-space, Spaceword, Two-ships-passing-in-the-night] 
     steps:
       - name: Checkout 
