@@ -46,7 +46,7 @@ export function init(source: InputSource, ready: () => void, stop: () => void) {
     inputFunction.setActive(ready, stop);
   }
 
-  function getInputFunction(source: InputSource): InitFunctionOutput  {
+  function getInputFunction(source: InputSource): InitFunctionOutput {
     switch (source) {
       case InputSource.Gamepad:
         return gamepad;

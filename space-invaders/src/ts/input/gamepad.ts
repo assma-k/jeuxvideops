@@ -38,7 +38,7 @@ export function init(): InitFunctionOutput {
 function getInput(): Input {
   const gamepads = navigator.getGamepads();
   if (!gamepads) return;
-  const gamepad = Object.values(gamepads).find(gp => gp);
+  const gamepad = Object.values(gamepads).find((gp) => gp);
   if (!gamepad) return;
 
 
@@ -49,6 +49,6 @@ function getInput(): Input {
   
   return {
     axes,
-    fire: [0, 5, 7].map(i => gamepad.buttons[i]).some(button => button.pressed)
+    fire: [0, 5, 7].map((i) => gamepad.buttons[i]).some((button) => button.pressed)
   };
 }
