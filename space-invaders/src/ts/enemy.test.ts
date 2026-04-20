@@ -8,11 +8,9 @@ test('ennemi mouvement verif', () => {
 });
 
 test('ennemi age verif', () => {
-
   expect(createEnemy(Type.Basic, { angle: 0, radius: 1000 }).age).toBe(0);
 });
 
 test('ennemi verif type', () => {
- 
   expect(createEnemy(Type.Basic, { angle: 0, radius: 1000 }).type).toBe(Type.Basic);
 });

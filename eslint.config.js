@@ -1,20 +1,35 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
+import { createRequire } from "module"; //
+
+const require = createRequire(import.meta.url);
+const google = require("eslint-config-google");
+
+const { "valid-jsdoc": _, "require-jsdoc": __, ...googleRules } = google.rules;
 
 export default [
   // 1. On ignore les dossiers de build et SURTOUT les fichiers de test pour le lint
   {
-    ignores: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/build/**",
-      "**/gulpfile.mjs",
-      "**/*.test.js",
-      "**/*.spec.js"
-    ]
+    
+  ignores: [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/gulpfile.mjs",
+    "**/*.test.js",
+    "**/*.spec.js",
+    "Two-ships-passing-in-the-night/**",
+  ]
+
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  // ✅ On ajoute Google Style Guide ici
+  {
+    rules: {
+      ...googleRules,
+    }
+  },
   {
     files: ["**/*.js", "**/*.ts", "**/*.tsx"],
     rules: {
@@ -37,7 +52,9 @@ export default [
       "@typescript-eslint/no-this-alias": "off",
       "no-undef": "off",
       "no-console": "off",
-      "@typescript-eslint/no-explicit-any": "off"
+      "@typescript-eslint/no-explicit-any": "off",
+       "max-len": "off",
+    "guard-for-in": "off"
     }
   }
 ];
